@@ -1,0 +1,18 @@
+[package]
+name = "ordinata-web"
+description = "Ordinata in a web page: fits a line or curve to typed-in readings."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+ordinata-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+time.workspace = true

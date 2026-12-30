@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/ordinata-core", "crates/ordinata-cli"]
+members = ["crates/ordinata-core", "crates/ordinata-cli", "crates/ordinata-web"]
 resolver = "2"
 
 [workspace.package]

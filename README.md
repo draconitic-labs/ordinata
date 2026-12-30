@@ -2,7 +2,11 @@
 
 Ordinata estimates unknown parameters from measurements. For example, if you have several points on a line, it can estimate the slope and intercept while giving more weight to the more precise observations.
 
-Each run saves the inputs, fitted values, uncertainty estimates and checksums in a folder you can share. Anyone with Ordinata can check that folder offline. Measurements, estimates and synthetic samples remain distinct throughout the report.
+**[Fit your readings in the browser](https://draconitic.com/ordinata/run/)**: paste x, y and the uncertainty of y, or drag a point.
+
+[![Eight readings with error bars, the fitted line and the band of uncertainty around it](docs/images/fit.png)](https://draconitic.com/ordinata/run/)
+
+Each run of the command-line tool saves the inputs, fitted values, uncertainty estimates and checksums in a folder you can share. Anyone with Ordinata can check that folder offline. Measurements, estimates and synthetic samples remain distinct throughout the report.
 
 ## Download and try the demo
 

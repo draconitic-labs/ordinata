@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-site="draconitic">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; frame-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Weighted straight-line fit with uncertainty | Ordinata</title>
+  <meta name="description" content="Paste x, y and the uncertainty of each reading. Get the line or curve through them by weighted least squares, the uncertainty of each coefficient, and the value at any x.">
+  <link rel="canonical" href="https://draconitic.com/ordinata/run/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Draconitic">
+  <meta property="og:title" content="Fit a line to readings with error bars">
+  <meta property="og:description" content="Paste x, y and the uncertainty of each reading. Get the line or curve through them by weighted least squares, the uncertainty of each coefficient, and the value at any x.">
+  <meta property="og:url" content="https://draconitic.com/ordinata/run/">
+  <meta property="og:image" content="https://draconitic.com/ordinata/run/social.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#111315">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="preload" href="/fonts/public-sans-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=20261230e">
+  <link rel="stylesheet" href="/ordinata/run/run.css">
+  <script src="/ordinata/run/run.js" type="module"></script>
+  <script src="/next-door.js" defer></script>
+  <script src="/fg-shell.js?v=0" defer></script>
+</head>
+<body>
+<!-- partial:header:start -->
+<!-- partial:header:end -->
+<main id="main" class="program ordinata-run">
+  <div class="container fit">
+    <h1>Fit a line with its uncertainty</h1>
+    <form class="fit-in">
+      <label class="fg-field" for="readings"><span>Readings: x, y, uncertainty of y</span>
+        <textarea id="readings" class="fg-input" spellcheck="false" autocapitalize="off" autocomplete="off" rows="11" aria-describedby="note"></textarea></label>
+      <p id="note" class="fit-note" role="status"></p>
+      <div class="fit-row">
+        <label class="fg-field" for="degree"><span>Shape</span>
+          <select id="degree" class="fg-select"><option value="1">Straight line</option><option value="2">Curve, x²</option><option value="3">Curve, x³</option></select></label>
+        <label class="fg-field" for="each"><span>Uncertainty of all</span>
+          <input id="each" class="fg-input" placeholder="from the rows" inputmode="decimal" autocomplete="off"></label>
+      </div>
+    </form>
+    <div class="fit-out">
+      <svg id="plot" class="plot" role="img" aria-labelledby="plot-title"><title id="plot-title">The readings, the fitted line, and a band of two standard uncertainties around it</title></svg>
+      <p id="equation" class="equation" aria-live="polite"></p>
+      <dl id="numbers" class="numbers"></dl>
+      <div class="fit-ask"><label class="fg-field" for="where"><span>At x =</span><input id="where" class="fg-input" inputmode="decimal" autocomplete="off"></label><output id="there" for="where readings degree"></output></div>
+      <ul id="warnings" class="fit-warnings"></ul>
+      <div class="hero-actions"><button id="report" class="fg-btn primary" type="button">Save the report</button><button id="link" class="fg-btn" type="button">Copy a link to this fit</button><a class="fg-btn" href="/ordinata#get">Get the program</a></div>
+    </div>
+  </div>
+  <div class="container"><div data-next-door="ordinata"></div></div>
+</main>
+<!-- partial:footer:start -->
+<!-- partial:footer:end -->
+</body>
+</html>

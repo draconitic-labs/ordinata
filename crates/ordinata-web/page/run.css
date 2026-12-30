@@ -1,0 +1,39 @@
+.fit { display: grid; grid-template-columns: minmax(16rem, 21rem) minmax(0, 1fr); gap: var(--space-lg) var(--gap-columns); padding-block: var(--space-xl) var(--space-3xl); }
+.fit h1 { grid-column: 1 / -1; font-size: var(--text-section); }
+.fit .fg-input, .fit .fg-select { min-width: 0; width: 100%; }
+.fit textarea { padding-block: var(--space-sm); resize: vertical; font: 500 var(--text-sm)/1.75 ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace; tab-size: 9; white-space: pre; }
+.fit-in { display: grid; align-content: start; gap: var(--space-sm); }
+.fit-note:empty { display: none; }
+.fit-note { color: var(--color-ink-2); font-size: var(--text-sm); }
+.fit-note.is-wrong { color: var(--color-ink); }
+.fit-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-md); align-items: end; }
+.fit-out { min-width: 0; }
+.plot { display: block; width: 100%; height: clamp(300px, 52vh, 560px); touch-action: pan-y; user-select: none; }
+.plot text { fill: var(--color-ink-2); font: 500 13px var(--font-body); font-variant-numeric: tabular-nums; }
+.plot .grid { stroke: var(--color-rule); }
+.plot .band { fill: var(--color-accent); fill-opacity: 0.16; }
+.plot .line { fill: none; stroke: var(--color-accent); stroke-width: 2.5; }
+.plot .bar { stroke: var(--color-ink-2); stroke-width: 1.5; }
+.plot .dot { fill: var(--color-ink); stroke: var(--color-paper); stroke-width: 2; }
+.plot .point { cursor: ns-resize; outline: none; }
+.plot .point .grab { fill: transparent; }
+.plot .point:hover .dot, .plot .point:focus-visible .dot, .plot .point.is-held .dot { fill: var(--color-accent); r: 8; }
+.plot .there { stroke: var(--color-ink-2); stroke-dasharray: 3 4; }
+.equation { margin-top: var(--space-md); font-size: clamp(1.25rem, 2.4vw, 1.9rem); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.35; text-wrap: balance; }
+.equation .pm { color: var(--color-ink-2); font-weight: 400; }
+.numbers { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-xl); margin: var(--space-md) 0 0; }
+.numbers div { display: grid; }
+.numbers dt { color: var(--color-ink-2); font-size: var(--text-sm); }
+.numbers dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.fit-ask { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-md); margin-top: var(--space-lg); }
+.fit-ask .fg-field { width: 9rem; }
+.fit-ask output { min-height: 50px; display: flex; align-items: center; font-size: var(--text-lead); font-weight: 600; font-variant-numeric: tabular-nums; }
+.fit-warnings { display: grid; gap: var(--space-xs); margin: var(--space-md) 0 0; padding: 0; list-style: none; color: var(--color-ink-2); font-size: var(--text-sm); max-width: 70ch; }
+.fit-warnings:empty { display: none; }
+.fit .hero-actions { flex-wrap: wrap; justify-content: flex-start; margin-top: var(--space-lg); }
+@media (max-width: 60rem) {
+  .fit { grid-template-columns: minmax(0, 1fr); }
+  .fit-out { grid-row: 2; }
+  .plot { height: 62vw; min-height: 260px; }
+  .fit textarea { height: 15rem; }
+}
